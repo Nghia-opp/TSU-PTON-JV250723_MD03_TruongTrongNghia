@@ -1,0 +1,54 @@
+CREATE DATABASE db_imimmigrants__management;
+USE db_imimmigrants__management;
+
+CREATE TABLE Imimmigrants(
+    idenn_id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(70) NOT NULL ,
+    gender BIT(1) NOT NULL ,
+    birtrthday DATE NOT NULL ,
+    nationality VARCHAR(50) NOT NULL ,
+    immigrant__date DATE NOT NULL ,
+    accom_status INT NOT NULL
+);
+
+DELIMITER $$
+CREATE PROCEDURE db_get_all_imimmigrants()
+BEGIN
+    SELECT * FROM Imimmigrants;
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE db_add_imimmigrants(IN p_full_name VARCHAR(70),p_gender BIT,p_birtrthday DATE,p_nationality VARCHAR(50),p_immigrant__date DATE,p_accom_status INT)
+BEGIN
+    INSERT INTO Imimmigrants(full_name,gender,birtrthday,nationality,immigrant__date,accom_status)
+        VALUE (p_full_name,p_gender,p_birtrthday,p_nationality,p_immigrant__date,p_accom_status);
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE db_update_imimmigrants(IN p_idenn_id INT, p_full_name VARCHAR(70),p_gender BIT,p_birtrthday DATE,p_nationality VARCHAR(50),p_immigrant__date DATE,p_accom_status INT)
+BEGIN
+    UPDATE Imimmigrants SET full_name = p_full_name,
+                            gender = p_gender,
+                            birtrthday = p_birtrthday,
+                            nationality =p_nationality,
+                            immigrant__date = p_immigrant__date,
+                            accom_status = p_accom_status
+    WHERE idenn_id =  p_idenn_id;
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE db_delete_imimmigrants(IN p_idenn_id INT)
+BEGIN
+    DELETE FROM Imimmigrants WHERE idenn_id =  p_idenn_id;
+END $$
+DELIMITER ;
+
+DELIMITER $$
+CREATE PROCEDURE db_search_imimmigrants_by_nationality(IN p_nationality VARCHAR(50))
+BEGIN
+    SELECT * FROM Imimmigrants WHERE nationality LIKE CONCAT('%',p_nationality,'%');
+END $$
+DELIMITER ;
